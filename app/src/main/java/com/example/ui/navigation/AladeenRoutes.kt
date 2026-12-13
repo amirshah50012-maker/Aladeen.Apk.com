@@ -1,0 +1,25 @@
+package com.example.ui.navigation
+
+object AladeenRoutes {
+    const val SPLASH = "splash"
+    const val ONBOARDING = "onboarding"
+    const val HOME = "home_dashboard"
+    const val VOICE_ASSISTANT = "voice_assistant"
+    const val AI_CHAT = "ai_chat"
+    const val VOICE_CLONING_STUDIO = "voice_cloning_studio"
+    const val VOICE_SELECTION = "voice_selection"
+    const val ALL_TOOLS = "all_tools"
+    const val CALLS_MESSAGES = "calls_messages"
+    const val SMART_HOME = "smart_home"
+    const val MUSIC_PLAYER = "music_player"
+    const val WEATHER = "weather"
+    const val REMINDERS = "reminders"
+    const val CALENDAR = "calendar"
+    const val AI_MEMORY = "ai_memory"
+    const val CONVERSATION_HISTORY = "conversation_history"
+    const val SETTINGS = "settings"
+    const val PRIVACY_SECURITY = "privacy_security"
+    const val USER_PROFILE = "user_profile"
+    const val API_CONFIG = "api_config"
+    const val PERMISSIONS = "permissions_dashboard"
+}

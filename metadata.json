@@ -1,0 +1,6 @@
+{
+  "name": "Aladeen",
+  "description": "Futuristic multilingual AI assistant with Gemini AI, personal voice cloning studio, Android device control, smart home, and daily assistant tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

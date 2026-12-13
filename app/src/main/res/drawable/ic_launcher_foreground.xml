@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer neon orbital ring -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,23 A31,31 0 1,1 53.99,23 Z"
+        android:strokeColor="#FF00E5FF"
+        android:strokeWidth="2.4" />
+    <!-- Secondary purple orbital arc -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M27,48 A28,28 0 0,0 81,48"
+        android:strokeColor="#FF9D4EDD"
+        android:strokeWidth="2.0" />
+    <!-- Royal Gold Crown -->
+    <path
+        android:fillColor="#FFFFC83D"
+        android:pathData="M37,39 L34,27 L44,33 L54,23 L64,33 L74,27 L71,39 Z" />
+    <path
+        android:fillColor="#FFFFE082"
+        android:pathData="M37,39 H71 V42.5 H37 Z" />
+    <!-- Futuristic Gold 'A' Emblem -->
+    <path
+        android:fillColor="#FFFFC83D"
+        android:pathData="M54,44 L38,79 L46,79 L49.5,70.5 H58.5 L62,79 L70,79 Z M51.5,64 L54,56 L56.5,64 Z" />
+    <!-- Cyan core spark inside A -->
+    <path
+        android:fillColor="#FF00E5FF"
+        android:pathData="M54,52 L56.5,58 L54,61 L51.5,58 Z" />
+</vector>

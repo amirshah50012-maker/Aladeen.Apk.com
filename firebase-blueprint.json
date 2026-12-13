@@ -1,0 +1,160 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile and Aladeen assistant preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "displayName": { "type": "string", "description": "User display name." },
+        "assistantName": { "type": "string", "description": "Customizable assistant name." },
+        "wakeWord": { "type": "string", "description": "Wake word phrase." },
+        "language": { "type": "string", "enum": ["Roman Urdu", "Urdu", "English"] },
+        "speakingStyle": { "type": "string", "enum": ["Friendly", "Professional", "Concise", "Poetic"] },
+        "personality": { "type": "string", "enum": ["Helpful", "Witty", "Formal", "Coach"] },
+        "selectedVoiceId": { "type": "string", "description": "Selected ElevenLabs or device voice ID." },
+        "selectedVoiceName": { "type": "string", "description": "Human-readable voice label." },
+        "useClonedVoice": { "type": "boolean", "description": "Whether cloned voice is active." },
+        "voiceSpeed": { "type": "number", "description": "Speech rate multiplier (0.5..2.0)." },
+        "voicePitch": { "type": "number", "description": "Speech pitch multiplier (0.5..2.0)." },
+        "continuousListening": { "type": "boolean", "description": "In-app continuous listening preference." },
+        "memoryEnabled": { "type": "boolean", "description": "Whether AI memory is enabled." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": [
+        "userId", "displayName", "assistantName", "wakeWord", "language",
+        "speakingStyle", "personality", "selectedVoiceId", "selectedVoiceName",
+        "useClonedVoice", "voiceSpeed", "voicePitch", "continuousListening",
+        "memoryEnabled", "createdAt", "updatedAt"
+      ]
+    },
+    "MemoryItem": {
+      "title": "MemoryItem",
+      "description": "User-approved AI memory fact, preference, or custom command.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "category": { "type": "string", "enum": ["PREFERENCE", "FACT", "COMMAND", "CONTEXT"] },
+        "approved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "content", "category", "approved", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Saved Gemini conversation thread metadata.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "preview": { "type": "string" },
+        "language": { "type": "string" },
+        "messageCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "preview", "language", "messageCount", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual message inside a conversation.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "text": { "type": "string" },
+        "actionTag": { "type": "string" },
+        "weatherCity": { "type": "string" },
+        "weatherTempC": { "type": "number" },
+        "weatherCondition": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "role", "text", "createdAt"]
+    },
+    "ReminderItem": {
+      "title": "ReminderItem",
+      "description": "Reminder, alarm, calendar event, note, or shopping item.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "details": { "type": "string" },
+        "kind": { "type": "string", "enum": ["REMINDER", "ALARM", "EVENT", "NOTE", "SHOPPING"] },
+        "triggerAtMillis": { "type": "integer" },
+        "recurrence": { "type": "string", "enum": ["NONE", "DAILY", "WEEKLY", "YEARLY"] },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "details", "kind", "triggerAtMillis", "recurrence", "completed", "createdAt", "updatedAt"]
+    },
+    "VoiceProfile": {
+      "title": "VoiceProfile",
+      "description": "Cloned personal voice model metadata registered with ElevenLabs.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "provider": { "type": "string" },
+        "externalVoiceId": { "type": "string" },
+        "sampleCount": { "type": "integer" },
+        "status": { "type": "string", "enum": ["READY", "PENDING", "FAILED"] },
+        "consentGranted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "provider", "externalVoiceId", "sampleCount", "status", "consentGranted", "createdAt", "updatedAt"]
+    },
+    "SmartDevice": {
+      "title": "SmartDevice",
+      "description": "Smart home device state and optional webhook integration.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "room": { "type": "string" },
+        "deviceType": { "type": "string", "enum": ["LIGHT", "FAN", "AC", "LOCK", "CAMERA", "PLUG", "HEATER"] },
+        "powerOn": { "type": "boolean" },
+        "level": { "type": "integer" },
+        "webhookUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "room", "deviceType", "powerOn", "level", "webhookUrl", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile and assistant configuration."
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/MemoryItem" },
+      "description": "Personal AI memories."
+    },
+    "/users/{userId}/conversations/{convId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Conversation history headers."
+    },
+    "/users/{userId}/conversations/{convId}/messages/{msgId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages inside a conversation."
+    },
+    "/users/{userId}/reminders/{reminderId}": {
+      "schema": { "$ref": "#/entities/ReminderItem" },
+      "description": "Reminders, alarms, calendar events, notes, and shopping lists."
+    },
+    "/users/{userId}/voice_profiles/{profileId}": {
+      "schema": { "$ref": "#/entities/VoiceProfile" },
+      "description": "User cloned voice models."
+    },
+    "/users/{userId}/smart_devices/{deviceId}": {
+      "schema": { "$ref": "#/entities/SmartDevice" },
+      "description": "Smart home devices and automation states."
+    }
+  }
+}
